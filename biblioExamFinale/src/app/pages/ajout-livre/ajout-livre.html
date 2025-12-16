@@ -1,0 +1,73 @@
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5">
+            <div class="row">
+                <h1 class="text-center mb-4 col-11">Ajouter un livre</h1>
+                <!-- Annuler l'ajout d'un livre et retourner sur la page de la liste des livres -->
+                <a class="btn btn-danger btn-sm d-flex align-items-center justify-content-center col-1" routerLink="/livres" style="height: 32px; width: 32px; padding: 0;"><i class="bi bi-x-lg"></i></a>
+            </div>
+            <form [formGroup]="ajoutForm" (ngSubmit)="onSubmit()">
+                <!-- Titre -->
+                <div class="mb-3">
+                    <label for="titre" class="form-label">Titre</label>
+                    <input type="text" id="titre" formControlName="titre" class="form-control"
+                        placeholder="Titre du livre" required>
+                    <div *ngIf="ajoutForm.get('titre')?.invalid && ajoutForm.get('titre')?.touched"
+                        class="text-danger mt-1 small">
+                        <div *ngIf="ajoutForm.get('titre')?.errors?.['required']">⚠️ Titre requis.</div>
+                        <div *ngIf="ajoutForm.get('titre')?.errors?.['minlength']">⚠️ Minimum 2 caractères.</div>
+                        <div *ngIf="ajoutForm.get('titre')?.errors?.['pattern']">⚠️ Aucun chiffres autorisé</div>
+                    </div>
+                </div>
+
+                <!-- Auteur(s) -->
+                <div class="mb-3">
+                    <label for="auteur" class="form-label">Auteur(s)</label>
+                    <input type="text" id="auteur" formControlName="auteur" class="form-control"
+                        placeholder="Nom de l'auteur" required>
+                    <div *ngIf="ajoutForm.get('auteur')?.invalid && ajoutForm.get('auteur')?.touched"
+                        class="text-danger mt-1 small">
+                        <div *ngIf="ajoutForm.get('auteur')?.errors?.['required']">⚠️ Auteur requis.</div>
+                        <div *ngIf="ajoutForm.get('auteur')?.errors?.['minlength']">⚠️ Minimum 2 caractères.</div>
+                        <div *ngIf="ajoutForm.get('auteur')?.errors?.['pattern']">⚠️ Aucun chiffres autorisé</div>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Lien de l'image</label>
+                    <input type="text" id="image" formControlName="image" class="form-control"
+                        placeholder="https://maCouvertureDeLivre.exemple.com">
+                    <div *ngIf="ajoutForm.get('image')?.invalid && ajoutForm.get('image')?.touched"
+                        class="text-danger mt-1 small">
+                        <div *ngIf="ajoutForm.get('image')?.errors?.['pattern']">⚠️ Format de lien invalide.</div>
+                    </div>
+                </div>
+
+                <!-- Sous-titre -->
+                <div class="mb-3">
+                    <label for="sousTitre" class="form-label">Sous-titre</label>
+                    <input type="text" id="sousTitre" formControlName="sousTitre" class="form-control"
+                        placeholder="Sous-titre du livre">
+                </div>
+
+                <!-- URL -->
+                <div>
+                    <label for="url" class="form-label">Lien du livre</label>
+                    <input type="text" id="url" formControlName="url" class="form-control"
+                        placeholder="https://acheterLivre.exemple.com">
+                    <div *ngIf="ajoutForm.get('url')?.invalid && ajoutForm.get('url')?.touched"
+                        class="text-danger mt-1 small">
+                        <div *ngIf="ajoutForm.get('url')?.errors?.['pattern']">⚠️ Format de lien invalide.</div>
+                    </div>
+                </div>
+
+                <!-- Bouton Envoyer -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5"
+                        [disabled]="ajoutForm.invalid">Envoyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

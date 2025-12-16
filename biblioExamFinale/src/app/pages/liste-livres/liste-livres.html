@@ -1,0 +1,7 @@
+<div class="container mt-5">
+    <h1 class="text-center mb-4 livre-title">📝 Liste de livres</h1>
+    <a routerLink="/ajout-livre" class="btn btn-primary mb-3">Ajouter un livre</a>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 text-center g-5">
+        <app-livre-item *ngFor="let livre of livres" [livre]="livre" (deleteEmitter)="deleteBook($event)" (detailsEmitter)="bookDetails($event)"></app-livre-item>
+    </div>
+</div>

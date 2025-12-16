@@ -1,0 +1,12 @@
+.error-page h1 {
+    font-size: 8rem;
+    margin-bottom: 0;
+}
+
+.error-page h2 {
+    margin-bottom: 1rem;
+}
+
+.error-page p {
+    font-size: 1.2rem;
+}

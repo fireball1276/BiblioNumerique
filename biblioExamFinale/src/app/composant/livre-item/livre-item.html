@@ -1,0 +1,20 @@
+<mat-card class="example-card" appearance="outlined">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title><strong>{{ livre.title }}</strong></mat-card-title>
+    @if(livre.subtitle != null) {
+        <mat-card-subtitle class="text-muted my-2">{{ livre.subtitle }}</mat-card-subtitle>
+    }
+  </mat-card-header>
+
+  <img mat-card-image src="{{ livre.image }}" alt="Image de couverture du livre"/>
+  
+  <mat-card-content class="mt-3">
+    <p>Auteur(s): {{ livre.authors }}</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-button (click)="onDetails()">👁 Détails</button>
+    <button mat-button (click)="onDelete()">🗑 Supprimer</button>
+  </mat-card-actions>
+</mat-card>
